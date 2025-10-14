@@ -15,12 +15,13 @@
   "dependencies": {
     "pinia": "^3.0.3",
     "vue": "^3.5.22",
-    "vue-router": "^4.5.1",
-    "vuestic-ui": "^1.10.3"
+    "vue-router": "^4.5.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
+    "naive-ui": "^2.43.1",
     "prettier": "3.6.2",
+    "vfonts": "^0.0.3",
     "vite": "^7.1.7",
     "vite-plugin-vue-devtools": "^8.0.2"
   }

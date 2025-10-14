@@ -1,14 +1,13 @@
 // import './assets/main.css'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import { createVuestic } from "vuestic-ui";
-import "vuestic-ui/css";
 import App from './App.vue'
+import naive from 'naive-ui'
 import router from './router'
 
 const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
-app.use(createVuestic())
+app.use(naive)
 app.mount('#app')
