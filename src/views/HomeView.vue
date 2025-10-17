@@ -1,523 +1,165 @@
 <template>
-  <div class="home-page">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <h1 class="hero-title">Welcome to Our Online Shop</h1>
-        <p class="hero-subtitle">Discover amazing products at unbeatable prices</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" @click="scrollToProducts">
-            Shop Now
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="btn btn-outline" @click="scrollToFeatures">
-            Learn More
-          </button>
-        </div>
-      </div>
-      <div class="hero-image">
-        <div class="hero-placeholder">
-          <svg width="200" height="200" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M16 10C16 11.1046 15.1046 12 14 12C12.8954 12 12 11.1046 12 10C12 8.89543 12.8954 8 14 8C15.1046 8 16 8.89543 16 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features-section" id="features">
-      <div class="container">
-        <h2 class="section-title">Why Choose Us?</h2>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>Quality Guaranteed</h3>
-            <p>All our products are carefully selected and tested to ensure the highest quality standards.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>Fast Delivery</h3>
-            <p>Get your orders delivered quickly with our reliable shipping partners worldwide.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 22S8 18 8 12C8 8.68629 10.6863 6 14 6C17.3137 6 20 8.68629 20 12C20 18 16 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M12 10V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M12 6H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>24/7 Support</h3>
-            <p>Our customer support team is available around the clock to help you with any questions.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Products Preview -->
-    <section class="products-section" id="products">
-      <div class="container">
-        <h2 class="section-title">Featured Products</h2>
-        <div class="products-grid">
-          <div class="product-card" v-for="product in featuredProducts" :key="product.id">
-            <div class="product-image">
-              <img :src="product.image" :alt="product.name">
-              <div class="product-overlay">
-                <button class="btn btn-sm btn-primary">Quick View</button>
-                <button class="btn btn-sm btn-outline">Add to Cart</button>
-              </div>
-            </div>
-            <div class="product-info">
-              <h3 class="product-name">{{ product.name }}</h3>
-              <p class="product-price">${{ product.price }}</p>
-              <div class="product-rating">
-                <div class="stars">
-                  <span v-for="i in 5" :key="i" class="star" :class="{ filled: i <= product.rating }">★</span>
-                </div>
-                <span class="rating-count">({{ product.reviews }})</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="section-actions">
-          <router-link to="/products" class="btn btn-primary">
-            View All Products
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </router-link>
-        </div>
-      </div>
-    </section>
-
-    <!-- Newsletter Section -->
-    <section class="newsletter-section">
-      <div class="container">
-        <div class="newsletter-content">
-          <h2>Stay Updated</h2>
-          <p>Subscribe to our newsletter and get the latest updates on new products and exclusive offers.</p>
-          <div class="newsletter-form">
-            <input type="email" placeholder="Enter your email address" v-model="email">
-            <button class="btn btn-primary" @click="subscribeNewsletter">Subscribe</button>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div>
+    <n-carousel show-arrow>
+      <img class="carousel-img" src="https://naive-ui.oss-cn-beijing.aliyuncs.com/carousel-img/carousel1.jpeg">
+      <img class="carousel-img" src="https://naive-ui.oss-cn-beijing.aliyuncs.com/carousel-img/carousel2.jpeg">
+      <img class="carousel-img" src="https://naive-ui.oss-cn-beijing.aliyuncs.com/carousel-img/carousel3.jpeg">
+      <img class="carousel-img" src="https://naive-ui.oss-cn-beijing.aliyuncs.com/carousel-img/carousel4.jpeg">
+    </n-carousel>
+  </div>
+  <div class="content-main">
+    <div v-for="(product, index) in products" :key="index" class="content-main-item">
+      <div class="product-avatar" v-html="product.icon"></div>
+      <div class="content-main-item-title">{{ product.name }}</div>
+    </div>
   </div>
 </template>
 
-<script>
-export default {
-  name: 'HomeView',
-  data() {
-    return {
-      email: '',
-      featuredProducts: [
-        {
-          id: 1,
-          name: 'Wireless Headphones',
-          price: 99.99,
-          image: 'https://via.placeholder.com/300x300?text=Headphones',
-          rating: 4.5,
-          reviews: 128
-        },
-        {
-          id: 2,
-          name: 'Smart Watch',
-          price: 199.99,
-          image: 'https://via.placeholder.com/300x300?text=Smart+Watch',
-          rating: 4.8,
-          reviews: 89
-        },
-        {
-          id: 3,
-          name: 'Bluetooth Speaker',
-          price: 79.99,
-          image: 'https://via.placeholder.com/300x300?text=Speaker',
-          rating: 4.3,
-          reviews: 156
-        },
-        {
-          id: 4,
-          name: 'Gaming Mouse',
-          price: 59.99,
-          image: 'https://via.placeholder.com/300x300?text=Gaming+Mouse',
-          rating: 4.7,
-          reviews: 203
-        }
-      ]
-    }
+<script setup>
+import { ref } from 'vue';
+
+const products = ref([
+  {
+    name: 'Smartphone',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="2" width="14" height="20" rx="2" ry="2" fill="#4F46E5" stroke="#312E81" stroke-width="2"/>
+      <rect x="6" y="4" width="12" height="14" rx="1" ry="1" fill="#1E1B4B"/>
+      <circle cx="12" cy="19" r="1" fill="#312E81"/>
+    </svg>`
   },
-  methods: {
-    scrollToProducts() {
-      document.getElementById('products').scrollIntoView({ behavior: 'smooth' })
-    },
-    scrollToFeatures() {
-      document.getElementById('features').scrollIntoView({ behavior: 'smooth' })
-    },
-    subscribeNewsletter() {
-      if (this.email) {
-        // Show success message
-        this.$parent.showToast('success', 'Success!', 'You have been subscribed to our newsletter!')
-        this.email = ''
-      }
-    }
+  {
+    name: 'Laptop',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" fill="#059669" stroke="#047857" stroke-width="2"/>
+      <line x1="8" y1="21" x2="16" y2="21" stroke="#047857" stroke-width="2"/>
+      <line x1="12" y1="17" x2="12" y2="21" stroke="#047857" stroke-width="2"/>
+      <rect x="4" y="5" width="16" height="10" fill="#064E3B"/>
+    </svg>`
+  },
+  {
+    name: 'T-Shirt',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20.38 3.46L16 2L4 8L2 10L4 12L6 10L8 12L10 10L12 12L14 10L16 12L18 10L20 12L22 10L20.38 3.46Z" fill="#DC2626" stroke="#991B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 12L6 14L8 16L10 14L8 12Z" fill="#FEF2F2" stroke="#991B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="8" r="1" fill="#991B1B"/>
+    </svg>`
+  },
+  {
+    name: 'Headphones',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 14V12C3 8.68629 5.68629 6 9 6H15C18.3137 6 21 8.68629 21 12V14" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 14V18C21 19.1046 20.1046 20 19 20H17C15.8954 20 15 19.1046 15 18V16" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M3 14V18C3 19.1046 3.89543 20 5 20H7C8.10457 20 9 19.1046 9 18V16" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6" cy="14" r="3" fill="#7C3AED"/>
+      <circle cx="18" cy="14" r="3" fill="#7C3AED"/>
+    </svg>`
+  },
+  {
+    name: 'Sneakers',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 8H21L19 20H5L3 8Z" fill="#F59E0B" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 8V4C8 3.44772 8.44772 3 9 3H15C15.5523 3 16 3.44772 16 4V8" fill="#F59E0B" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="7" cy="16" r="1" fill="#D97706"/>
+      <circle cx="17" cy="16" r="1" fill="#D97706"/>
+    </svg>`
+  },
+  {
+    name: 'Watch',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="10" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+      <circle cx="12" cy="12" r="8" fill="#374151"/>
+      <path d="M12 6V12L16 14" stroke="#F3F4F6" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="1" fill="#F3F4F6"/>
+      <path d="M12 2V4" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+      <path d="M12 20V22" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+      <path d="M4.93 4.93L6.34 6.34" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17.66 17.66L19.07 19.07" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    name: 'Camera',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M23 19C23 20.1046 22.1046 21 21 21H3C1.89543 21 1 20.1046 1 19V8C1 6.89543 1.89543 6 3 6H7L9 4H15L17 6H21C22.1046 6 23 6.89543 23 8V19Z" fill="#6B7280" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="13" r="4" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+      <circle cx="12" cy="13" r="2" fill="#F3F4F6"/>
+    </svg>`
+  },
+  {
+    name: 'Book',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6.5 2H20V22H6.5A2.5 2.5 0 0 1 4 19.5V4.5A2.5 2.5 0 0 1 6.5 2Z" fill="#8B5CF6" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 6H16" stroke="#F3F4F6" stroke-width="1" stroke-linecap="round"/>
+      <path d="M8 10H16" stroke="#F3F4F6" stroke-width="1" stroke-linecap="round"/>
+      <path d="M8 14H12" stroke="#F3F4F6" stroke-width="1" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    name: 'Gaming',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+      <rect x="4" y="5" width="16" height="10" fill="#374151"/>
+      <circle cx="8" cy="19" r="2" fill="#EF4444" stroke="#DC2626" stroke-width="2"/>
+      <circle cx="16" cy="19" r="2" fill="#3B82F6" stroke="#2563EB" stroke-width="2"/>
+      <rect x="10" y="17" width="4" height="4" fill="#6B7280"/>
+      <circle cx="12" cy="10" r="1" fill="#F3F4F6"/>
+    </svg>`
+  },
+  {
+    name: 'Sunglasses',
+    icon: `<svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+      <path d="M21 10C21 13.866 17.866 17 14 17C10.134 17 7 13.866 7 10C7 6.13401 10.134 3 14 3C17.866 3 21 6.13401 21 10Z" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+      <path d="M10 7C10 7 10 9 8 9C6 9 6 7 6 7" stroke="#F3F4F6" stroke-width="1" stroke-linecap="round"/>
+      <path d="M18 7C18 7 18 9 16 9C14 9 14 7 14 7" stroke="#F3F4F6" stroke-width="1" stroke-linecap="round"/>
+      <path d="M10 10H14" stroke="#F3F4F6" stroke-width="1" stroke-linecap="round"/>
+    </svg>`
   }
-}
+]);
 </script>
 
 <style scoped>
-.home-page {
-  min-height: 100vh;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Hero Section */
-.hero-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 80px 20px;
-  display: flex;
-  align-items: center;
-  min-height: 500px;
-}
-
-.hero-content {
-  flex: 1;
-  max-width: 600px;
-}
-
-.hero-title {
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.2;
-}
-
-.hero-subtitle {
-  font-size: 1.25rem;
-  margin-bottom: 30px;
-  opacity: 0.9;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.hero-image {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-placeholder {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 40px;
-  backdrop-filter: blur(10px);
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-
-.btn-primary {
-  background: white;
-  color: #667eea;
-}
-
-.btn-primary:hover {
-  background: #f8f9fa;
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  background: transparent;
-  color: white;
-  border: 2px solid white;
-}
-
-.btn-outline:hover {
-  background: white;
-  color: #667eea;
-}
-
-.btn-sm {
-  padding: 8px 16px;
-  font-size: 14px;
-}
-
-/* Features Section */
-.features-section {
-  padding: 80px 0;
-  background: white;
-}
-
-.section-title {
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 50px;
-  color: #333;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 40px;
-}
-
-.feature-card {
-  text-align: center;
-  padding: 40px 20px;
-  border-radius: 12px;
-  background: #f8f9fa;
-  transition: all 0.3s ease;
-}
-
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.feature-icon {
-  color: #667eea;
-  margin-bottom: 20px;
-}
-
-.feature-card h3 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 15px;
-  color: #333;
-}
-
-.feature-card p {
-  color: #666;
-  line-height: 1.6;
-}
-
-/* Products Section */
-.products-section {
-  padding: 80px 0;
-  background: #f8f9fa;
-}
-
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
-  margin-bottom: 50px;
-}
-
-.product-card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-}
-
-.product-image {
-  position: relative;
-  overflow: hidden;
-}
-
-.product-image img {
+.carousel-img {
   width: 100%;
-  height: 250px;
+  height: 70vh;
   object-fit: cover;
-  transition: transform 0.3s ease;
 }
 
-.product-card:hover .product-image img {
-  transform: scale(1.05);
-}
-
-.product-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+.content-main {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  justify-content: space-around;
+  padding: 2rem 5rem;
 }
 
-.product-card:hover .product-overlay {
-  opacity: 1;
+.content-main-item {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.product-info {
-  padding: 20px;
-}
-
-.product-name {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 10px;
+.content-main-item-title {
+  font-size: 1.2rem;
+  font-weight: 700;
   color: #333;
 }
 
-.product-price {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #667eea;
-  margin-bottom: 15px;
-}
-
-.product-rating {
+.product-avatar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
 }
 
-.stars {
-  display: flex;
-  gap: 2px;
-}
-
-.star {
-  color: #ddd;
-  font-size: 18px;
-}
-
-.star.filled {
-  color: #ffc107;
-}
-
-.rating-count {
-  color: #666;
-  font-size: 14px;
-}
-
-.section-actions {
-  text-align: center;
-}
-
-/* Newsletter Section */
-.newsletter-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 80px 0;
-}
-
-.newsletter-content {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.newsletter-content h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-}
-
-.newsletter-content p {
-  font-size: 1.25rem;
-  margin-bottom: 30px;
-  opacity: 0.9;
-}
-
-.newsletter-form {
-  display: flex;
-  gap: 15px;
-  max-width: 400px;
-  margin: 0 auto;
-}
-
-.newsletter-form input {
-  flex: 1;
-  padding: 15px 20px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  outline: none;
-}
-
-.newsletter-form .btn {
-  background: white;
-  color: #667eea;
-  border: none;
-}
-
-.newsletter-form .btn:hover {
-  background: #f8f9fa;
-}
-
-@media (max-width: 768px) {
-  .hero-section {
-    flex-direction: column;
-    text-align: center;
-    padding: 60px 20px;
-  }
-  
-  .hero-title {
-    font-size: 2.5rem;
-  }
-  
-  .hero-actions {
-    justify-content: center;
-  }
-  
-  .features-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .products-grid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  }
-  
-  .newsletter-form {
-    flex-direction: column;
-  }
-  
-  .newsletter-form input {
-    margin-bottom: 15px;
-  }
+.product-avatar:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 </style>
